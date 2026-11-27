@@ -1,0 +1,62 @@
+[package]
+name = "unstructured"
+version = "0.1.0"
+description = "Rust port of the Unstructured document preprocessing library"
+edition = "2024"
+license = "Apache-2.0"
+repository = "https://github.com/Unstructured-IO/unstructured"
+include = [
+    "/Cargo.toml",
+    "/README.md",
+    "/LICENSE",
+    "/PORTING.md",
+    "/src/**",
+    "/resources/**",
+]
+
+[features]
+default = []
+layout-onnx = ["dep:image", "dep:ort", "dep:tiff", "dep:ureq"]
+pdf-rasterrocket = ["layout-onnx", "dep:rasterrocket"]
+ocr-ocrs = ["dep:image", "dep:ocrs", "dep:rten", "dep:rten-imageproc", "dep:tiff", "dep:ureq"]
+ocr-paddle = ["ocr-ocrs", "dep:ocr-rs"]
+tesseract-resize = ["dep:image"]
+
+[dependencies]
+ammonia = "4.2"
+base64 = "0.22"
+bzip2 = "0.6"
+mailparse = "0.15"
+csv = "1.4"
+chrono = { version = "0.4", default-features = false, features = ["clock", "std"] }
+calamine = { version = "0.38", features = ["chrono"] }
+encoding_rs = "0.8"
+flate2 = "1"
+pulldown-cmark = "0.13"
+pdf-extract = "0.12"
+lopdf = "0.42"
+langdetect = "0.1.1"
+isolang = { version = "2.4", features = ["lowercase_names"] }
+quick-xml = "0.42"
+regex = "1"
+quoted_printable = "0.5"
+scraper = "0.29"
+serde = "1"
+serde_json = { version = "1", features = ["arbitrary_precision", "preserve_order"] }
+sha2 = "0.11"
+uuid = { version = "1", features = ["v4"] }
+xz2 = "0.1"
+zstd = "0.14"
+zip = { version = "6", default-features = false, features = ["deflate"] }
+msg_parser = "0.3.6"
+sxd_xpath = { package = "sxd-xpath", version = "0.4.2" }
+sxd_document = { package = "sxd-document", version = "0.3.2" }
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "tiff", "bmp", "gif", "webp", "pnm"], optional = true }
+ort = { version = "2.0.0-rc.15", default-features = false, features = ["std", "load-dynamic"], optional = true }
+ocr-rs = { version = "2.4.1", optional = true }
+tiff = { version = "0.11", optional = true }
+ureq = { version = "3", default-features = false, features = ["rustls"], optional = true }
+ocrs = { version = "0.14", default-features = false, features = ["onnx"], optional = true }
+rten = { version = "0.28", default-features = false, features = ["onnx_format", "rten_format"], optional = true }
+rten-imageproc = { version = "0.28", optional = true }
+rasterrocket = { git = "https://github.com/pthomasfournet/rasterrocket", rev = "79fd294aef5a511f479ee452e3f514fbde7aafbc", optional = true }
